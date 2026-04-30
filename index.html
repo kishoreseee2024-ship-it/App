@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Counter App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 50px 60px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      min-width: 340px;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 30px;
+    }
+
+    .count-display {
+      font-size: 7rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 12px;
+      transition: transform 0.1s ease, color 0.3s ease;
+    }
+
+    .count-display.bump {
+      transform: scale(1.15);
+    }
+
+    .count-display.positive { color: #4ade80; }
+    .count-display.negative { color: #f87171; }
+    .count-display.zero     { color: #ffffff; }
+
+    .status {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 40px;
+      height: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    .btn-increase {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-increase:hover {
+      box-shadow: 0 8px 28px rgba(34, 197, 94, 0.55);
+      opacity: 0.92;
+    }
+
+    .btn-decrease {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-decrease:hover {
+      box-shadow: 0 8px 28px rgba(239, 68, 68, 0.55);
+      opacity: 0.92;
+    }
+
+    .btn-restart {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-restart:hover {
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.55);
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Counter</h1>
+    <div class="count-display zero" id="count">0</div>
+    <div class="status" id="status">Ready</div>
+    <div class="buttons">
+      <button class="btn-increase" onclick="change(1)">＋ Increase</button>
+      <button class="btn-decrease" onclick="change(-1)">－ Decrease</button>
+      <button class="btn-restart" onclick="restart()">↺ Restart</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById('count');
+    const status  = document.getElementById('status');
+
+    function updateDisplay() {
+      display.textContent = count;
+
+      display.classList.remove('positive', 'negative', 'zero', 'bump');
+      void display.offsetWidth; // reflow to re-trigger animation
+
+      if (count > 0) {
+        display.classList.add('positive', 'bump');
+        status.textContent = `Count is ${count} above zero`;
+      } else if (count < 0) {
+        display.classList.add('negative', 'bump');
+        status.textContent = `Count is ${Math.abs(count)} below zero`;
+      } else {
+        display.classList.add('zero', 'bump');
+        status.textContent = 'Back to zero';
+      }
+    }
+
+    function change(delta) {
+      count += delta;
+      updateDisplay();
+    }
+
+    function restart() {
+      count = 0;
+      status.textContent = 'Restarted!';
+      display.classList.remove('positive', 'negative', 'zero', 'bump');
+      void display.offsetWidth;
+      display.classList.add('zero', 'bump');
+      display.textContent = 0;
+      setTimeout(() => { status.textContent = 'Ready'; }, 1200);
+    }
+  </script>
+
+</body>
+    </html>
